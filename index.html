@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tracker Test</title>
+</head>
+<body>
+
+<h1>Тест кликов</h1>
+
+<button onclick="trackClick('buy')">Купить</button>
+
+
+<script>
+function trackClick(type) {
+    fetch('http://localhost:3000/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            event: 'click',
+            button: type,
+            page: window.location.pathname
+        })
+    });
+}
+</script>
+
+</body>
+</html>
